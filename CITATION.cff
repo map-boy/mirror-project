@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it."
+title: "Karibu Mirror: low-cost smart mirrors for retail in Rwanda"
+authors:
+  - family-names: "MUGISHA"
+    given-names: "Alain Paisible"
+    affiliation: "VAF Ubwenge Tech"
+version: 0.0.1
+date-released: 2026-11-24

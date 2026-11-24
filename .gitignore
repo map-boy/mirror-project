@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+build/
+coverage/
+*.log
+__pycache__/
+.venv/
+*.pyc
+bin/
+.idea/
+.vscode/
+captures/
+tmp/

@@ -1,0 +1,10 @@
+{
+  "app.name": "Karibu Mirror",
+  "consent.title": "Pouvons-nous prendre votre photo ?",
+  "consent.body": "Votre photo est supprimee apres 24 heures sauf si vous l'enregistrez.",
+  "consent.accept": "Oui, continuer",
+  "booth.take": "Prendre la photo",
+  "tryon.choose": "Choisissez les vetements a essayer",
+  "advisor.start": "Trouver mon meilleur style",
+  "pay.momo": "Payer avec Mobile Money"
+}
