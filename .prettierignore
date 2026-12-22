@@ -2,15 +2,4 @@ pnpm-lock.yaml
 **/dist
 **/coverage
 *.md
-finance
 **/public/vision
-# Older files, not part of the working app
-.github
-CITATION.cff
-data
-device
-services
-apps/admin
-apps/kiosk
-apps/pocket
-packages/i18n/locales

@@ -2,7 +2,7 @@
  * All numbers the fit engine uses live in this file, so they can be reviewed and calibrated.
  *
  * STATUS: starting values chosen by the team. They are NOT yet validated on real women.
- * See docs/app/product/fit-trial.md. Change a number here => bump RULES_VERSION and add a test.
+ * See docs/product/fit-trial.md. Change a number here => bump RULES_VERSION and add a test.
  */
 export const RULES_VERSION = "2026.12-draft";
 

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { isKiosk, watchIdle } from "./kiosk";
+import { isKiosk, STILL_HERE, watchIdle } from "./kiosk";
 
 beforeEach(() => void vi.useFakeTimers());
 afterEach(() => void vi.useRealTimers());
@@ -26,4 +26,15 @@ it("wipes only after a quiet period, and can wipe again", () => {
 it("kiosk mode must be asked for", () => {
   expect(isKiosk("?kiosk=1")).toBe(true);
   expect(isKiosk("")).toBe(false);
+});
+
+it("waits while she changes clothes", () => {
+  const target = new EventTarget();
+  const onIdle = vi.fn();
+  const stop = watchIdle(target, onIdle, 10);
+  vi.advanceTimersByTime(9_000);
+  target.dispatchEvent(new Event(STILL_HERE));
+  vi.advanceTimersByTime(9_000);
+  expect(onIdle).not.toHaveBeenCalled();
+  stop();
 });

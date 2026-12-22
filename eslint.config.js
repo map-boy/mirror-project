@@ -15,6 +15,15 @@ export default ts.config(
   },
   js.configs.recommended,
   ...ts.configs.recommended,
+  {
+    rules: {
+      // "{ secret: _, ...rest }" is how we drop a field before we pass something on.
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        { ignoreRestSiblings: true, argsIgnorePattern: "^_" },
+      ],
+    },
+  },
   { languageOptions: { globals: { ...globals.node, ...globals.browser } } },
   {
     files: ["apps/web/src/**/*.{ts,tsx}"],

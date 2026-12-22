@@ -1,4 +1,6 @@
 export const KIOSK_IDLE_SECONDS = 90;
+/** Sent while she changes clothes between two parts of a video, so the mirror waits for her. */
+export const STILL_HERE = "womirror:still-here";
 
 export const isKiosk = (search: string) => new URLSearchParams(search).get("kiosk") === "1";
 
@@ -13,7 +15,7 @@ export function watchIdle(
     clearTimeout(timer);
     timer = setTimeout(onIdle, seconds * 1000);
   };
-  const events = ["pointerdown", "keydown"];
+  const events = ["pointerdown", "keydown", STILL_HERE];
   events.forEach((e) => target.addEventListener(e, wake));
   return () => {
     clearTimeout(timer);

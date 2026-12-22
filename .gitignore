@@ -20,3 +20,9 @@ test-results/
 .ruff_cache/
 *.pt
 /apps/web/public/vision/wasm/
+
+# Database: real names and phone numbers
+*.db
+*.db-shm
+*.db-wal
+/apps/api/data/

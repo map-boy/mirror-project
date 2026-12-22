@@ -16,7 +16,7 @@ The first start downloads two small models (about 15 MB). Then run `pnpm dev` in
 **Rules**
 - Pictures stay in memory. Nothing is saved or logged. A test checks this.
 - It does not work out measurements. Her own device does, in `packages/body-vision`.
-- **Licence:** Ultralytics YOLO is AGPL-3.0. Decide this before launch: [ADR 0005](../../docs/app/adr/0005-yolo-in-the-backend.md).
+- **Licence:** Ultralytics YOLO is AGPL-3.0. Decide this before launch: [ADR 0005](../../docs/adr/0005-yolo-in-the-backend.md).
 - Not yet built: login or rate limits. Do not put this on the public internet before they exist.
 
 Tests, no YOLO needed: `pip install -r requirements-dev.txt`, then `pytest`.

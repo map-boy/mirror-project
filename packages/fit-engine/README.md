@@ -8,4 +8,4 @@ Decides FITS, DOES_NOT_FIT or NOT_SURE.
 - Too big is also a failure.
 - Measurements over 90 days old are not trusted.
 
-It does **not** check sleeve length, dress length, bust shape or comfort. `rules.ts` holds every number. They are **drafts** until the [fit trial](../../docs/app/product/fit-trial.md) is done.
+It does **not** check sleeve length, dress length, bust shape or comfort. `rules.ts` holds every number. They are **drafts** until the [fit trial](../../docs/product/fit-trial.md) is done.

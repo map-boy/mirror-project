@@ -1,7 +1,10 @@
 import { POINTS, type Body } from "@womirror/fit-engine";
 import { useEffect, useState } from "react";
+import { sizeLink } from "../handoff/links";
+import { QrCode } from "../handoff/QrCode";
 import { BodyScan } from "../scan/BodyScan";
 import { DOWNLOAD_MB, findVision, type VisionPlace } from "../scan/pose";
+import { count } from "../shared/events";
 import { useText } from "../shared/i18n";
 import { FitForm } from "./FitForm";
 import { today } from "./today";
@@ -9,6 +12,7 @@ import { today } from "./today";
 const HEIGHT_CM = [130, 210] as const;
 
 interface Props {
+  kiosk: boolean;
   body: Body | null;
   height: string;
   onHeight(height: string): void;
@@ -17,13 +21,14 @@ interface Props {
 }
 
 /** The camera measures. The only number she types is her height, which gives the scale. */
-export function FitPage({ body, height, onHeight, onSave, onClear }: Props) {
+export function FitPage({ kiosk, body, height, onHeight, onSave, onClear }: Props) {
   const t = useText();
   const [scanning, setScanning] = useState(false);
   const [wrong, setWrong] = useState(false);
   const [place, setPlace] = useState<VisionPlace | null>(null);
   const sends = place === "server" || place === "abroad";
   const [agreed, setAgreed] = useState(false);
+  const [sending, setSending] = useState(false);
   useEffect(() => {
     let here = true;
     void findVision().then((found) => here && setPlace(found));
@@ -41,6 +46,7 @@ export function FitPage({ body, height, onHeight, onSave, onClear }: Props) {
         onCancel={() => setScanning(false)}
         onDone={(measured) => {
           setScanning(false);
+          count("scan_done");
           onSave({ source: "camera", measuredOn: today(), cm: measured });
         }}
       />
@@ -57,6 +63,7 @@ export function FitPage({ body, height, onHeight, onSave, onClear }: Props) {
           const ok = cm >= HEIGHT_CM[0] && cm <= HEIGHT_CM[1];
           setWrong(!ok);
           setScanning(ok);
+          if (ok) count("scan_started");
         }}
       >
         <div className="measure">
@@ -101,19 +108,30 @@ export function FitPage({ body, height, onHeight, onSave, onClear }: Props) {
               </div>
             ))}
           </dl>
+          {body.source === "camera" && <p className="notice">{t("fit.cameraLimit")}</p>}
           <p role="status">{t("fit.saved")}</p>
           <div className="actions">
             <a className="button" href="#/shop">
               {t("shop.title")}
             </a>
             <button onClick={onClear}>{t("fit.clear")}</button>
+            {kiosk && !sending && (
+              <button onClick={() => setSending(true)}>{t("size.send")}</button>
+            )}
           </div>
+          {kiosk && sending && (
+            <div className="qr-card" role="status">
+              <strong>{t("send.scan")}</strong>
+              <QrCode text={sizeLink(body)} label={t("send.scan")} />
+              <p>{t("size.promise")}</p>
+            </div>
+          )}
         </>
       )}
       <details>
         <summary>{t("fit.byHand")}</summary>
         {/* A new scan replaces what is in the boxes. */}
-        <FitForm key={JSON.stringify(body)} body={body} onSave={onSave} />
+        <FitForm key={JSON.stringify(body)} body={body} kiosk={kiosk} onSave={onSave} />
       </details>
     </section>
   );

@@ -5,11 +5,16 @@ import { today } from "./today";
 
 interface Props {
   body: Body | null;
+  /** On a shop mirror, staff can measure her with the shop's own tape. */
+  kiosk: boolean;
   onSave(body: Body): void;
 }
 
-export function FitForm({ body, onSave }: Props) {
+export function FitForm({ body: saved, kiosk, onSave }: Props) {
   const t = useText();
+  // Camera numbers never appear here. Otherwise a guess of the camera could be saved as a tape's.
+  const body = saved?.source === "camera" ? null : saved;
+  const [byShop, setByShop] = useState(body?.source === "shop_tape");
   const [values, setValues] = useState<Record<Point, string>>(
     () =>
       Object.fromEntries(POINTS.map((p) => [p, String(body?.cm[p] ?? "")])) as Record<
@@ -34,11 +39,7 @@ export function FitForm({ body, onSave }: Props) {
     setBad(wrong);
     if (wrong[0]) document.getElementById(`fit-${wrong[0]}`)?.focus();
     else {
-      // If any camera number is kept, the whole set keeps the camera's larger error.
-      const keepsScan =
-        body?.source === "camera" &&
-        POINTS.some((p) => cm[p] !== undefined && cm[p] === body.cm[p]);
-      onSave({ source: keepsScan ? "camera" : "self_tape", measuredOn: today(), cm });
+      onSave({ source: kiosk && byShop ? "shop_tape" : "self_tape", measuredOn: today(), cm });
     }
   };
 
@@ -73,6 +74,12 @@ export function FitForm({ body, onSave }: Props) {
           </div>
         );
       })}
+      {kiosk && (
+        <label className="filter">
+          <input type="checkbox" checked={byShop} onChange={(e) => setByShop(e.target.checked)} />
+          {t("fit.shopTape")}
+        </label>
+      )}
       <button className="primary">{t("fit.save")}</button>
     </form>
   );

@@ -10,7 +10,11 @@ export default defineConfig({
       exclude: [
         "**/*.test.ts",
         "apps/api/src/server.ts",
+        "apps/api/src/dev.ts",
+        "apps/api/src/cli.ts",
         "apps/web/src/mirror/capture.ts",
+        "apps/web/src/mirror/styles.ts",
+        "apps/web/src/desk/small-photo.ts",
         "**/*.d.ts",
       ],
       thresholds: {

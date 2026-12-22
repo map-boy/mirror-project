@@ -1,4 +1,3 @@
-# admin, kiosk and pocket are only folders today. Add each one here when it has code.
 packages:
   - "apps/web"
   - "apps/api"
