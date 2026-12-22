@@ -1,10 +1,21 @@
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
+// Read from .env in the top folder. Only this server uses these values: they never reach the browser.
+const env = loadEnv("", "../..", ["API_URL", "VISION_"]);
+const visionUrl = env["VISION_URL"] || "http://localhost:8001";
+const visionToken = env["VISION_TOKEN"];
+if (visionToken && !visionUrl.startsWith("https://"))
+  throw new Error("VISION_TOKEN is set, so VISION_URL must start with https://");
+
 const api = {
-  "/api": process.env["API_URL"] ?? "http://localhost:8787",
-  "/vision-api": process.env["VISION_URL"] ?? "http://localhost:8001",
+  "/api": env["API_URL"] || "http://localhost:8787",
+  "/vision-api": {
+    target: visionUrl,
+    changeOrigin: true,
+    ...(visionToken ? { headers: { authorization: `Bearer ${visionToken}` } } : {}),
+  },
 };
 
 export default defineConfig({

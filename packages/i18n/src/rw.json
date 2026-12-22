@@ -70,6 +70,7 @@
   "scan.cancel": "Hagarika",
   "scan.download": "Gupima bwa mbere bikurura hafi {mb} MB, rimwe gusa. Videwo yawe ntiva kuri iki gikoresho.",
   "scan.consent": "Ndabyemeye: amafoto y'iri suzuma yoherezwa kuri seriveri ya WoMirror kugira ngo bipimwe. Ntabikwa.",
+  "scan.consentAbroad": "Ndabyemeye: amafoto y'iri suzuma yoherezwa kuri seriveri iri hanze y'u Rwanda (Hugging Face) kugira ngo bipimwe. WoMirror ntiyabika. Iri ni igerageza: koresha amafoto yawe gusa.",
   "scan.loading": "Turimo gutegura",
   "scan.failed": "Ntibyafungutse. Reba interineti yawe wongere ugerageze.",
   "scan.front": "Reba mu ndorerwamo. Tandukanya ibirenge, amaboko ajye kure y'umubiri.",

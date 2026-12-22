@@ -36,4 +36,6 @@ From law-firm summaries. The Official Gazette text was not read.
 
 A06's name was not confirmed by our source.
 
+**Hugging Face test:** pictures leave Rwanda. Use only pictures of yourself ([ADR 0006](../adr/0006-hugging-face-for-tests.md)).
+
 **Open holes today:** no rate limits, no login on the vision service, order ids are the only protection against repeats. Fine on a laptop. Not fine on the internet.

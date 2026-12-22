@@ -11,6 +11,8 @@ py -m venv .venv
 
 The first start downloads two small models (about 15 MB). Then run `pnpm dev` in another window. The app finds the service by itself. If it is not running, the app uses the scanner inside the browser.
 
+**No space on your computer?** Run it on Hugging Face, for tests only: [space/README.md](space/README.md).
+
 **Rules**
 - Pictures stay in memory. Nothing is saved or logged. A test checks this.
 - It does not work out measurements. Her own device does, in `packages/body-vision`.

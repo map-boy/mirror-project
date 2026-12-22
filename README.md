@@ -24,7 +24,7 @@ pnpm.cmd dev
 ```
 
 Open http://localhost:5173. Works today: mirror, photo, 15 second video, body scan, strict fit check, demo shop, and shop mirror mode (`/?kiosk=1`).
-Not proven yet: scan accuracy on real women. For YOLO, see [apps/vision](apps/vision/README.md).
+Not proven yet: scan accuracy on real women. For YOLO, see [Hugging Face](apps/vision/space/README.md) (nothing to install) or [your own computer](apps/vision/README.md).
 
 ## Layout
 See docs/design-doc.md. Every folder has a README.md with its purpose.

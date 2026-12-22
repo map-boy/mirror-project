@@ -22,6 +22,7 @@ export function FitPage({ body, height, onHeight, onSave, onClear }: Props) {
   const [scanning, setScanning] = useState(false);
   const [wrong, setWrong] = useState(false);
   const [place, setPlace] = useState<VisionPlace | null>(null);
+  const sends = place === "server" || place === "abroad";
   const [agreed, setAgreed] = useState(false);
   useEffect(() => {
     let here = true;
@@ -78,13 +79,13 @@ export function FitPage({ body, height, onHeight, onSave, onClear }: Props) {
             </p>
           )}
         </div>
-        {place === "server" && (
+        {sends && (
           <label className="filter">
             <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
-            {t("scan.consent")}
+            {t(place === "abroad" ? "scan.consentAbroad" : "scan.consent")}
           </label>
         )}
-        <button className="primary" disabled={!place || (place === "server" && !agreed)}>
+        <button className="primary" disabled={!place || (sends && !agreed)}>
           {t(body ? "scan.again" : "scan.start")}
         </button>
         {place === "device" && <p className="quiet">{t("scan.download", { mb: DOWNLOAD_MB })}</p>}

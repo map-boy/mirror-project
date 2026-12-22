@@ -70,6 +70,7 @@
   "scan.cancel": "Cancel",
   "scan.download": "The first scan downloads about {mb} MB, once. Your video never leaves this device.",
   "scan.consent": "I agree: pictures from this scan go to the WoMirror server to be measured. They are not saved.",
+  "scan.consentAbroad": "I agree: pictures from this scan go to a server outside Rwanda (Hugging Face) to be measured. WoMirror does not save them. This is a test: use only pictures of yourself.",
   "scan.loading": "Getting the scanner ready",
   "scan.failed": "The scanner did not load. Check your connection and try again.",
   "scan.front": "Face the mirror. Feet apart, arms away from your body.",

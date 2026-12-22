@@ -1,0 +1,5 @@
+# Gradio, spaces and torch come from Hugging Face.
+# AGPL-3.0. See docs/app/adr/0005 before going live.
+ultralytics==8.4.252
+numpy==2.5.5
+opencv-python-headless==5.1.0.95

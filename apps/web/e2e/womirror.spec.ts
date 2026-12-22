@@ -218,3 +218,15 @@ test("a full scan with the vision service: consent, front, side, sizes", async (
   await page.goto("/#/shop/wrap-dress");
   await expect(page.locator(".result .verdict")).toBeVisible();
 });
+
+test("the consent text says when pictures leave Rwanda", async ({ page }) => {
+  await page.route("**/vision-api/health", (r) => r.fulfill({ json: { ok: true, abroad: true } }));
+  await enter(page, "/");
+  await page.getByRole("link", { name: "My size" }).click();
+  await page.getByRole("textbox", { name: "Your height" }).fill("165");
+  const agree = page.getByRole("checkbox", { name: /outside Rwanda \(Hugging Face\)/ });
+  await expect(agree).not.toBeChecked();
+  await expect(page.getByRole("button", { name: "Scan my body" })).toBeDisabled();
+  await agree.check();
+  await expect(page.getByRole("button", { name: "Scan my body" })).toBeEnabled();
+});
