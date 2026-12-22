@@ -14,6 +14,11 @@
 - [ ] tryon v1
 - [ ] advisor v1
 ## Apps
+- [ ] web: working app from WoMirror (tick when merged)
+- [ ] web: full scan tested by a real person, then a fit trial
+- [ ] web: YOLO on Hugging Face, for tests
+- [ ] web: photo booth with MoMo (sandbox) and QR code
+- [ ] Decide the YOLO licence (docs/app/adr/0005)
 - [ ] pocket: consent + booth
 - [ ] kiosk: idle + booth
 - [ ] admin: devices + sales

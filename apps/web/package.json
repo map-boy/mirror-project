@@ -1,0 +1,33 @@
+{
+  "name": "@womirror/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm prepare:vision && vite",
+    "build": "pnpm prepare:vision && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p .",
+    "e2e": "playwright test",
+    "prepare:vision": "node prepare-vision.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@womirror/contracts": "workspace:*",
+    "@womirror/fit-engine": "workspace:*",
+    "@womirror/i18n": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "@womirror/body-vision": "workspace:*",
+    "@mediapipe/tasks-vision": "1.5.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.63.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.5",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

@@ -15,6 +15,17 @@ Mirrors connect many shops so people see good quality items. Linked to the Karib
 2. Small countertop mirror - tablet + mirror film + stand
 3. Large kiosk - one-way mirror + monitor + mini PC
 
+## Run the working app
+Needs Node.js 22.12 or newer and pnpm 10.
+
+```powershell
+pnpm.cmd install
+pnpm.cmd dev
+```
+
+Open http://localhost:5173. Works today: mirror, photo, 15 second video, body scan, strict fit check, demo shop, and shop mirror mode (`/?kiosk=1`).
+Not proven yet: scan accuracy on real women. For YOLO, see [apps/vision](apps/vision/README.md).
+
 ## Layout
 See docs/design-doc.md. Every folder has a README.md with its purpose.
 

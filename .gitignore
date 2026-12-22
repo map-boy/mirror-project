@@ -14,3 +14,9 @@ bin/
 .vscode/
 captures/
 tmp/
+playwright-report/
+test-results/
+.pytest_cache/
+.ruff_cache/
+*.pt
+/apps/web/public/vision/wasm/
