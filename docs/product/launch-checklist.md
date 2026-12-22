@@ -2,13 +2,13 @@
 
 ## Product
 - [ ] Fit trial parts A and B passed
-- [ ] Demo shops removed. "Demo" texts removed
+- [ ] `DEMO` is not set on the real server, so there are no demo shops
 - [ ] Full journey done by 10 women without help
 - [ ] Kinyarwanda and French reviewed by native speakers
 
 ## Technology
-- [ ] Postgres live. A backup was restored as a test
-- [ ] HTTPS everywhere. Rate limits on orders and vision
+- [ ] Daily backup runs, is kept somewhere else, and one was restored as a test
+- [ ] HTTPS everywhere. `TRUST_PROXY` is right, so rate limits see the real address
 - [ ] Error tracking, uptime alert, and a way to roll back in 5 minutes
 - [ ] Load test: 50 scans at the same time
 - [ ] Outside person has tried to break in

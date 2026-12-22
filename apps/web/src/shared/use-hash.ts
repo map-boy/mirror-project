@@ -5,8 +5,14 @@ const subscribe = (notify: () => void) => {
   return () => window.removeEventListener("hashchange", notify);
 };
 
-/** Tiny router. "#/shop/wrap-dress" gives ["shop", "wrap-dress"]. The phone's back button works. */
-export function useHash(): string[] {
-  const hash = useSyncExternalStore(subscribe, () => window.location.hash);
-  return hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
+/** "#/shop/wrap-dress" gives ["shop", "wrap-dress"]. A broken address gives [], the first screen. */
+export function parseHash(hash: string): string[] {
+  try {
+    return hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
+  } catch {
+    return [];
+  }
 }
+
+/** Tiny router. The phone's back button works. */
+export const useHash = () => parseHash(useSyncExternalStore(subscribe, () => window.location.hash));

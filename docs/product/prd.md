@@ -10,12 +10,20 @@
 
 | # | Story | Done when |
 |---|---|---|
-| 1 | Look at myself, take a photo or a 15 second video, share it | Works with no network. Our name is on the picture |
+| 1 | Look at myself, take a photo or a 15 second video, change outfit in the middle, pick a style, share it | Works with no network. Our name is on the picture. The link opens that garment |
 | 2 | Be measured by the camera | I type only my height. Bad pose gives an instruction, not a number |
 | 3 | See which size fits | One size is named, or it says "not proven" |
 | 4 | See why | Each body point shows its result in cm |
-| 5 | Order from a shop | The button works only when the fit is proven |
-| 6 | Use a mirror in a shop | The next visitor sees nothing of mine |
+| 5 | Order from a shop | Home delivery only when the fit is proven. Not proven: ask to try it in the shop. Does not fit: no button |
+| 6 | Use a mirror in a shop | My look goes to my phone. The next visitor sees nothing of mine |
+| 7 | Follow my order, and say if it fitted | One wrong FITS pauses the garment |
+
+## What a shop can do
+
+| # | Story | Done when |
+|---|---|---|
+| 8 | Add my clothes with real measurements, a photo, a price and stock | Strange numbers are refused before they can hurt a buyer |
+| 9 | See new orders and move them on | A shop sees only its own orders |
 
 ## Not in the MVP
 AI try-on, public feed, followers, comments, chat, native apps, selling mirrors, card payments, paid prints, makeup and hair advice.

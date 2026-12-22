@@ -19,6 +19,8 @@
 | A language | One new file in `packages/i18n/src`, and `LOCALES` in `index.ts` | A native speaker reads it |
 | A screen | A folder in `apps/web/src` | An end-to-end test and an accessibility scan |
 | Something the app sends to the server | `packages/contracts/src/index.ts` first | Body measurements are never allowed there |
+| A photo or video style | `apps/web/src/mirror/styles.ts` | It may never change her body, face or skin |
+| Something in the database | A new entry at the end of `MIGRATIONS` in `apps/api/src/db/open.ts` | Never edit an old entry. Take a backup before you update the real server |
 | Another vision model | A class with `find` in `apps/vision/detector.py` | Check its licence first |
 
 ## When to write a decision (ADR)

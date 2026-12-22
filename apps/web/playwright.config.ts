@@ -8,6 +8,8 @@ const camera = {
 
 export default defineConfig({
   testDir: "e2e",
+  fullyParallel: true,
+  workers: 4,
   forbidOnly: Boolean(process.env["CI"]),
   retries: process.env["CI"] ? 1 : 0,
   reporter: process.env["CI"] ? [["list"], ["html", { open: "never" }]] : "list",
@@ -15,14 +17,11 @@ export default defineConfig({
   projects: [{ name: "phone", use: { ...devices["Pixel 7"], locale: "en-US" } }],
   webServer: [
     {
-      command: "pnpm --filter @womirror/api start",
-      url: "http://localhost:8787/health",
+      // The real server with the built app, so the tests also cover its security headers.
+      command: "node ../../scripts/start.mjs",
+      url: "http://localhost:4173/health",
       reuseExistingServer: false,
-    },
-    {
-      command: "pnpm preview --port 4173 --strictPort",
-      url: "http://localhost:4173",
-      reuseExistingServer: false,
+      env: { PORT: "4173", DEMO: "1", DB_FILE: ":memory:", VISION_URL: "", WEB_DIR: "" },
     },
   ],
 });

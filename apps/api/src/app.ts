@@ -8,6 +8,7 @@ import {
 import { Hono, type Context } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { cors } from "hono/cors";
+import { etag } from "hono/etag";
 import { secureHeaders } from "hono/secure-headers";
 import { z } from "zod";
 import type { CatalogStore } from "./catalog/catalog-store";
@@ -93,8 +94,9 @@ export function createApp({
 
   app.get("/health", (c) => c.json({ ok: true }));
 
-  app.get("/api/catalog", async (c) => {
-    c.header("Cache-Control", "public, max-age=30, stale-while-revalidate=86400");
+  app.get("/api/catalog", etag(), async (c) => {
+    // Always ask: stock and pauses change. If nothing changed, the answer is a few bytes.
+    c.header("Cache-Control", "no-cache");
     return c.json(await catalog.all());
   });
 

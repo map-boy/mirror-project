@@ -92,7 +92,12 @@ describe("api", () => {
     const res = await app.request("/api/catalog");
     const parsed = catalogContract.parse(await res.json());
     expect(parsed.products).toHaveLength(6);
-    expect(res.headers.get("cache-control")).toContain("max-age");
+    // A phone always asks if a garment was sold or paused, and pays no data if nothing changed.
+    expect(res.headers.get("cache-control")).toBe("no-cache");
+    const again = await app.request("/api/catalog", {
+      headers: { "if-none-match": res.headers.get("etag")! },
+    });
+    expect(again.status).toBe(304);
   });
 
   it("hides internal errors", async () => {

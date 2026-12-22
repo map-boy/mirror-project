@@ -79,6 +79,7 @@ export const productInput = z
       }
     });
   });
+export const productSaved = z.object({ id: z.string() });
 export type ProductInput = z.input<typeof productInput>;
 
 export const shop = z.object({

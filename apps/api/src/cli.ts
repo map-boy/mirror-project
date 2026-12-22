@@ -1,11 +1,16 @@
 /** Small jobs for the founder. Run: pnpm.cmd cli help */
 import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { sqliteCatalog } from "./catalog/sqlite-catalog";
 import { readConfig } from "./config";
 import { openDb } from "./db/open";
 import { hashKey, newShopKey } from "./desk/shop-key";
 import { readNumbers } from "./events/numbers";
+
+// The same settings as `pnpm start`, or a job could write to another database than the server.
+const settings = join(import.meta.dirname, "../../../.env");
+if (existsSync(settings)) process.loadEnvFile(settings);
 
 const [command, ...args] = process.argv.slice(2);
 const db = openDb(readConfig(process.env).dbFile);

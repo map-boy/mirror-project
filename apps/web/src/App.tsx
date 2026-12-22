@@ -1,17 +1,25 @@
 import type { Catalog } from "@womirror/contracts";
 import { adviseSize, type Body, type SizeAdvice } from "@womirror/fit-engine";
 import { LOCALES, pickLocale, type Locale } from "@womirror/i18n";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { FitPage } from "./fit/FitPage";
+import { distrust } from "./fit/overall";
+import { SizePage } from "./handoff/SizePage";
+import { TakePage } from "./handoff/TakePage";
 import { Mirror } from "./mirror/Mirror";
 import { LocaleContext, useText } from "./shared/i18n";
 import { parseBody, type Session } from "./shared/session";
 import { useHash } from "./shared/use-hash";
 import { fetchCatalog } from "./shop/api";
+import { readOrderIds, rememberOrder } from "./shop/my-orders";
+import { MyOrders } from "./shop/MyOrders";
 import { ProductPage } from "./shop/ProductPage";
 import { Shop } from "./shop/Shop";
 
-export function App({ session }: { session: Session }) {
+// Shops load the desk. Buyers on slow internet never download it.
+const Desk = lazy(() => import("./desk/Desk"));
+
+export function App({ session, kiosk }: { session: Session; kiosk: boolean }) {
   const [locale, setLocale] = useState<Locale>(() =>
     pickLocale([session.get("locale") ?? "", ...navigator.languages]),
   );
@@ -22,6 +30,7 @@ export function App({ session }: { session: Session }) {
     <LocaleContext value={locale}>
       <Screens
         session={session}
+        kiosk={kiosk}
         locale={locale}
         onLocale={(next) => {
           session.set("locale", next);
@@ -34,16 +43,18 @@ export function App({ session }: { session: Session }) {
 
 interface ScreensProps {
   session: Session;
+  kiosk: boolean;
   locale: Locale;
   onLocale(locale: Locale): void;
 }
 
-function Screens({ session, locale, onLocale }: ScreensProps) {
+function Screens({ session, kiosk, locale, onLocale }: ScreensProps) {
   const t = useText();
-  const [tab = "mirror", id] = useHash();
+  const [tab = "mirror", id, code] = useHash();
   const [adult, setAdult] = useState(() => session.get("adult") === "yes");
   const [body, setBody] = useState<Body | null>(() => parseBody(session.get("body")));
   const [height, setHeight] = useState(() => session.get("height") ?? "");
+  const [orderIds, setOrderIds] = useState(() => readOrderIds(session));
   const [catalog, setCatalog] = useState<Catalog | "loading" | "failed">("loading");
 
   const load = useCallback((signal?: AbortSignal) => {
@@ -60,10 +71,35 @@ function Screens({ session, locale, onLocale }: ScreensProps) {
   const advice = useMemo(() => {
     const all = new Map<string, SizeAdvice>();
     if (body && typeof catalog === "object") {
-      for (const p of catalog.products) all.set(p.id, adviseSize(body, p, p.sizes));
+      for (const p of catalog.products) {
+        const honest = adviseSize(body, p, p.sizes);
+        all.set(p.id, p.paused ? distrust(honest) : honest);
+      }
     }
     return all;
   }, [body, catalog]);
+  const save = useCallback(
+    (next: Body) => {
+      session.set("body", JSON.stringify(next));
+      setBody(next);
+    },
+    [session],
+  );
+  const remember = useCallback(
+    (orderId: string) => {
+      rememberOrder(session, orderId);
+      setOrderIds(readOrderIds(session));
+    },
+    [session],
+  );
+  const opened = useCallback(() => session.set("mirror", "yes"), [session]);
+  // A QR code from a shop mirror opens "#/orders/<id>". Her phone keeps the id, the address forgets it.
+  useEffect(() => {
+    if (!adult || tab !== "orders" || !id) return;
+    remember(id);
+    window.location.replace("#/orders");
+  }, [adult, tab, id, remember]);
+
   const product =
     typeof catalog === "object" ? catalog.products.find((p) => p.id === id) : undefined;
 
@@ -79,6 +115,22 @@ function Screens({ session, locale, onLocale }: ScreensProps) {
       </select>
     </label>
   );
+
+  if (tab === "desk" && !kiosk) {
+    return (
+      <>
+        <header>
+          <span className="logo">WoMirror</span>
+          {language}
+        </header>
+        <main>
+          <Suspense fallback={<p className="page">{t("shop.loading")}</p>}>
+            <Desk session={session} />
+          </Suspense>
+        </main>
+      </>
+    );
+  }
 
   if (!adult) {
     return (
@@ -116,16 +168,14 @@ function Screens({ session, locale, onLocale }: ScreensProps) {
       <main>
         {tab === "fit" ? (
           <FitPage
+            kiosk={kiosk}
             body={body}
             height={height}
             onHeight={(next) => {
               session.set("height", next);
               setHeight(next);
             }}
-            onSave={(next) => {
-              session.set("body", JSON.stringify(next));
-              setBody(next);
-            }}
+            onSave={save}
             onClear={() => {
               session.set("body", "");
               session.set("height", "");
@@ -133,6 +183,12 @@ function Screens({ session, locale, onLocale }: ScreensProps) {
               setBody(null);
             }}
           />
+        ) : tab === "take" && id && code ? (
+          <TakePage id={id} code={code} />
+        ) : tab === "size" && id ? (
+          <SizePage code={id} onSave={save} />
+        ) : tab === "orders" ? (
+          <MyOrders ids={orderIds} />
         ) : tab === "shop" ? (
           typeof catalog === "string" ? (
             <section className="page">
@@ -155,12 +211,31 @@ function Screens({ session, locale, onLocale }: ScreensProps) {
               product={product}
               shop={catalog.shops.find((s) => s.id === product.shopId)}
               advice={advice.get(product.id)}
+              kiosk={kiosk}
+              onOrdered={remember}
             />
           ) : (
-            <Shop catalog={catalog} advice={advice} measured={body !== null} />
+            <Shop
+              catalog={catalog}
+              advice={advice}
+              measured={body !== null}
+              hasOrders={orderIds.length > 0}
+              kiosk={kiosk}
+            />
           )
         ) : (
-          <Mirror product={product} advice={product && advice.get(product.id)} />
+          <Mirror
+            product={product}
+            shopName={
+              typeof catalog === "object"
+                ? catalog.shops.find((s) => s.id === product?.shopId)?.name
+                : undefined
+            }
+            advice={product && advice.get(product.id)}
+            kiosk={kiosk}
+            openNow={session.get("mirror") === "yes"}
+            onOpened={opened}
+          />
         )}
       </main>
       <nav>

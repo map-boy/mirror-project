@@ -10,8 +10,8 @@ WoMirror turns a phone, or a screen behind mirror glass in a shop, into a smart 
 
 Every change must keep these. If an idea breaks one, change the idea.
 
-1. **Never guess a fit.** The answer is FITS, DOES NOT FIT or NOT PROVEN. FITS is said only when the numbers prove it, with the measuring error counted against us. ([ADR 0002](docs/adr/0002-strict-fit-engine.md))
-2. **Her body stays with her.** Photos, videos and measurements are never stored on our servers. ([ADR 0003](docs/adr/0003-body-data-stays-with-her.md))
+1. **Never guess a fit.** The answer is FITS, DOES NOT FIT or NOT PROVEN. FITS is said only when the numbers prove it, with the measuring error counted against us. Not proven means: try it in the shop. ([ADR 0002](docs/adr/0002-strict-fit-engine.md), [0009](docs/adr/0009-not-proven-means-try-in-shop.md))
+2. **Her body stays with her.** Photos, videos and measurements are never stored on our servers. The one thing that passes through is a look from a shop mirror to her phone: locked so that we cannot open it, and gone in 10 minutes. ([ADR 0003](docs/adr/0003-body-data-stays-with-her.md), [0010](docs/adr/0010-mirror-to-phone.md))
 3. **A pretty picture is not proof.** Try-on pictures and video styles may be fun. They never decide a fit.
 4. **Women 18 and over only.**
 5. **Rwanda first.** Kinyarwanda, French and English. Prices in RWF. Works on a cheap phone with slow internet.
@@ -25,7 +25,20 @@ pnpm.cmd install
 pnpm.cmd dev
 ```
 
-Open http://localhost:5173. For the shop mirror, open http://localhost:5173/?kiosk=1.
+| Open | To see |
+|---|---|
+| http://localhost:5173 | What she sees, with demo shops |
+| http://localhost:5173/?kiosk=1 | The shop mirror |
+| http://localhost:5173/#/desk | The shop desk. Demo key: `demo-a-key` |
+
+To run it the real way, with one server and real shops:
+
+```powershell
+pnpm.cmd build
+pnpm.cmd start
+```
+
+Open http://localhost:8787. It starts empty. Add a shop with `pnpm.cmd cli shop-add "Shop name" "District"`. More in [run and deploy](docs/architecture/run-and-deploy.md).
 
 The scanner works in the browser with nothing else to install. The sharper YOLO scanner is optional: use [Hugging Face](apps/vision/space/README.md) (tests only) or [your own computer](apps/vision/README.md).
 
@@ -34,7 +47,7 @@ The scanner works in the browser with nothing else to install. The sharper YOLO 
 | Folder | What is inside |
 |---|---|
 | [apps/web](apps/web/README.md) | Everything she sees: mirror, body scan, fit, shop. The same app runs on phones and shop mirrors |
-| [apps/api](apps/api/README.md) | The server: catalog and orders |
+| [apps/api](apps/api/README.md) | The server: shops, clothes, orders, shop desk |
 | [apps/vision](apps/vision/README.md) | Python and YOLO: finds the body in a picture |
 | [packages/fit-engine](packages/fit-engine/README.md) | The strict fit rule |
 | [packages/body-vision](packages/body-vision/README.md) | Turns an outline into centimetres |
