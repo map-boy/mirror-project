@@ -1,3 +1,8 @@
-# Terms of use (DRAFT)
+# Terms of use (DRAFT, not yet checked by a lawyer)
 
-Use the mirror for yourself. No illegal or abusive content. Payments for photos are final unless the service failed. Contact: CHANGE-ME.
+- Use WoMirror for yourself. You must be 18 or older. Do not film other people without asking them.
+- **Fit:** "Fits you" compares your measurements with the garment's measurements. It does not check length, sleeves, bust shape or comfort. If a garment we called "Fits you" does not fit, you can send it back.
+- You buy from the shop named on the page. WoMirror passes your order to that shop.
+- You pay when it arrives.
+
+Contact: CHANGE-ME

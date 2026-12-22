@@ -1,6 +1,0 @@
-{
-  "name": "@mirror/pocket",
-  "private": true,
-  "version": "0.0.1",
-  "scripts": { "dev": "vite", "build": "vite build", "lint": "eslint src", "typecheck": "tsc --noEmit", "test": "vitest run" }
-}

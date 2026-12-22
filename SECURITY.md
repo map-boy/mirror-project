@@ -1,4 +1,7 @@
-# Security policy
-Report problems privately to: security@CHANGE-ME (do not open public issues).
-Never commit secrets. Use .env (ignored) and .env.example (names only).
-Face photos are personal data: see docs/security-privacy.md.
+# Security
+
+Found a problem? Report it in private: on GitHub, open the **Security** tab and choose **Report a vulnerability**. Do not open a public issue.
+
+Never commit secrets. Real values go in `.env`, which git ignores.
+
+What we protect and how: [docs/architecture/security-privacy.md](docs/architecture/security-privacy.md).

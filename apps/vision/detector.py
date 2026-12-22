@@ -1,7 +1,7 @@
 """Finds one person in a picture: 17 body joints and an outline.
 
 Uses ready-made YOLO models. To change model, write another class with the same `find` method.
-LICENCE: Ultralytics YOLO is AGPL-3.0. Read docs/app/adr/0005 before going live.
+LICENCE: Ultralytics YOLO is AGPL-3.0. Read docs/adr/0005 before going live.
 """
 
 from dataclasses import dataclass

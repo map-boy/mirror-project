@@ -12,16 +12,16 @@ All prices are ESTIMATES until you get real quotes. Mark every row in bom.csv wi
 
 ## Lighting (most important for quality)
 - Soft diffused LED around the frame, CRI 90+, 4000-5000K, dimmable.
-- Bad light ruins AI results and skin tone. Test lighting before testing AI.
+- Bad light ruins the scan and the skin tone. Test the light before testing anything else.
 
 ## Power and network
 - Rwanda power cuts happen: UPS or 12V battery gives 30+ minutes and clean shutdown.
-- 4G router with SIM. If internet drops: photo booth keeps working locally, uploads wait in the queue.
+- 4G router with SIM. If the internet drops, the mirror, photos and videos keep working. The shop needs internet. The scan needs it the first time.
 
 ## Security and vandalism
 - Locked enclosure, hidden cables, tamper screw heads, mount to wall or heavy base.
 - Kiosk mode only: no desktop, no browser bar, auto restart on crash.
-- Per-device key. Heartbeat every minute to the API.
+- Nothing personal is saved on the computer, so a stolen mirror holds no photos.
 
 ## Payments at the mirror
-- QR code or phone number entry on screen, MoMo/Airtel push, confirm, then print or send. No cash handling by the mirror.
+- The mirror never takes money. She pays the shop or the rider.

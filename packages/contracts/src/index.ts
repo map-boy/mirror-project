@@ -54,7 +54,7 @@ export const rwandaPhone = z
 
 /**
  * No price and no body measurements here, on purpose: the server looks up the price,
- * and measurements never leave the phone (docs/app/adr/0003).
+ * and measurements never leave the phone (docs/adr/0003).
  */
 export const orderRequest = z.strictObject({
   /** Made by the client. Sending the same id twice creates one order. */
