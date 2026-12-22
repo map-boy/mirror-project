@@ -1,3 +1,3 @@
 # Shared
 
-Logging. Never log names, phones, addresses or measurements.
+Logging and rate limits. Never log names, phones, addresses, measurements or order ids.

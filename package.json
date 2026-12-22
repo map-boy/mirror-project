@@ -9,6 +9,8 @@
   },
   "scripts": {
     "dev": "pnpm --parallel --filter @womirror/web --filter @womirror/api dev",
+    "start": "node scripts/start.mjs",
+    "cli": "pnpm --silent --filter @womirror/api cli",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
