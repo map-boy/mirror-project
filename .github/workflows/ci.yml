@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: services/api } }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-go@v5
         with: { go-version: '1.22' }
       - run: go vet ./...
@@ -14,7 +14,7 @@ jobs:
   web:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v6
         with: { node-version: 22, cache: pnpm }
@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: apps/vision } }
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with: { python-version: '3.13' }
       - run: pip install -r requirements-dev.txt
@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: device/capture } }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: pip install -r requirements.txt pytest ruff
