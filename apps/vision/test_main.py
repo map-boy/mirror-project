@@ -34,12 +34,17 @@ def person() -> Person:
 
 def test_returns_joints_and_outline(person: Person) -> None:
     with TestClient(create_app(FakeDetector(person))) as client:
-        assert client.get("/vision-api/health").json() == {"ok": True}
+        assert client.get("/vision-api/health").json() == {"ok": True, "abroad": False}
         body = send(client, jpeg()).json()["person"]
     assert len(body["joints"]) == 17
     assert body["joints"][0] == pytest.approx({"x": 0.5, "y": 0.5, "visibility": 0.9})
     png = np.frombuffer(base64.b64decode(body["mask"]), np.uint8)
     assert np.array_equal(cv2.imdecode(png, cv2.IMREAD_GRAYSCALE) > 127, person.mask)
+
+
+def test_says_when_pictures_go_abroad() -> None:
+    with TestClient(create_app(FakeDetector(None), abroad=True)) as client:
+        assert client.get("/vision-api/health").json() == {"ok": True, "abroad": True}
 
 
 def test_empty_room() -> None:

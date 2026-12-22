@@ -21,16 +21,19 @@ MAX_BYTES = 1_000_000
 MAX_SIDE = 1280
 
 
-def create_app(detector: Detector | None = None) -> FastAPI:
+def create_app(detector: Detector | None = None, abroad: bool = False) -> FastAPI:
     state: dict[str, Detector] = {}
+    if detector:
+        state["detector"] = detector
     lock = Lock()  # the models are not safe to use from two threads at once
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
-        state["detector"] = detector or YoloDetector(
-            os.getenv("YOLO_POSE_MODEL") or "yolo26n-pose.pt",
-            os.getenv("YOLO_OUTLINE_MODEL") or "yolo26n-seg.pt",
-        )
+        if "detector" not in state:
+            state["detector"] = YoloDetector(
+                os.getenv("YOLO_POSE_MODEL") or "yolo26n-pose.pt",
+                os.getenv("YOLO_OUTLINE_MODEL") or "yolo26n-seg.pt",
+            )
         yield
 
     app = FastAPI(title="WoMirror vision", lifespan=lifespan, docs_url=None, redoc_url=None)
@@ -59,7 +62,8 @@ def create_app(detector: Detector | None = None) -> FastAPI:
 
     @app.get("/vision-api/health")
     def health() -> dict:
-        return {"ok": True}
+        # "abroad" makes the app say so in the consent text.
+        return {"ok": True, "abroad": abroad}
 
     @app.post("/vision-api/read")
     async def read(request: Request) -> dict:

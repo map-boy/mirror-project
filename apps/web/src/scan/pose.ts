@@ -6,9 +6,10 @@ export const DOWNLOAD_MB = 10;
 
 /**
  * "server": YOLO in our Python service. Pictures are sent, used in memory and forgotten.
+ * "abroad": the same service on a host outside Rwanda (Hugging Face). The consent text says so.
  * "device": MediaPipe in the browser. Nothing is sent. Used when the server cannot be reached.
  */
-export type VisionPlace = "server" | "device";
+export type VisionPlace = "server" | "abroad" | "device";
 
 export interface PoseReader {
   read(video: HTMLVideoElement): Promise<Frame | null>;
@@ -22,15 +23,14 @@ export async function findVision(): Promise<VisionPlace> {
       cache: "no-store",
     });
     const body: unknown = await res.json();
-    return res.ok && typeof body === "object" && body !== null && "ok" in body
-      ? "server"
-      : "device";
+    if (!res.ok || typeof body !== "object" || body === null || !("ok" in body)) return "device";
+    return "abroad" in body && body.abroad === true ? "abroad" : "server";
   } catch {
     return "device";
   }
 }
 
-export const loadPose = (place: VisionPlace) => (place === "server" ? serverPose() : devicePose());
+export const loadPose = (place: VisionPlace) => (place === "device" ? devicePose() : serverPose());
 
 const MAX_SIDE = 640;
 

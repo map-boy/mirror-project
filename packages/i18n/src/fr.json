@@ -70,6 +70,7 @@
   "scan.cancel": "Annuler",
   "scan.download": "Le premier scan télécharge environ {mb} Mo, une seule fois. Votre vidéo ne quitte jamais cet appareil.",
   "scan.consent": "J'accepte : les images de ce scan sont envoyées au serveur WoMirror pour la mesure. Elles ne sont pas conservées.",
+  "scan.consentAbroad": "J'accepte : les images de ce scan sont envoyées à un serveur hors du Rwanda (Hugging Face) pour la mesure. WoMirror ne les conserve pas. C'est un test : utilisez seulement vos propres images.",
   "scan.loading": "Préparation du scanner",
   "scan.failed": "Le scanner n'a pas chargé. Vérifiez votre connexion et réessayez.",
   "scan.front": "Face au miroir. Pieds écartés, bras loin du corps.",
