@@ -1,1 +1,0 @@
-# trigger module. Keep small.

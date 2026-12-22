@@ -7,4 +7,4 @@ Turns a silhouette and body joints into centimetres.
 3. Ten steady frames are needed per view. If readings differ by more than 2.5 cm, the scan starts again.
 4. A bad pose returns an instruction, never a number.
 
-`calibration.ts` holds every constant. They are **drafts** until the [fit trial](../../docs/app/product/fit-trial.md) is done.
+`calibration.ts` holds every constant. They are **drafts** until the [fit trial](../../docs/product/fit-trial.md) is done.

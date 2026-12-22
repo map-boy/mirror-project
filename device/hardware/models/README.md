@@ -1,3 +1,3 @@
 # device/hardware/models
 
-Purpose: The 3 sellable mirror models. One file per model: spec, parts, who buys it, how it earns.
+One file per mirror: who it is for, parts, how it earns, risk. Build order: [Standard](standard.md), then [Pro](pro-print.md), then [Mini](mini.md).

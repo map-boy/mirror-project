@@ -2,7 +2,7 @@
  * Numbers that turn a silhouette into centimetres.
  *
  * STATUS: draft. They come from general body proportions, not from our own data.
- * The fit trial (docs/app/product/fit-trial.md) must replace them before anyone buys on a camera scan.
+ * The fit trial (docs/product/fit-trial.md) must replace them before anyone buys on a camera scan.
  */
 export const CALIBRATION_VERSION = "2026.12-draft";
 

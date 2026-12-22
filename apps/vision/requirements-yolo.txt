@@ -1,3 +1,3 @@
 -r requirements.txt
-# AGPL-3.0. See docs/app/adr/0005 before going live.
+# AGPL-3.0. See docs/adr/0005 before going live.
 ultralytics==8.4.252
