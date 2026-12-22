@@ -1,0 +1,13 @@
+# Architecture Decision Records
+
+One file per big decision. Do not rewrite an old one: write a new one that replaces it.
+
+| # | Decision | Status |
+|---|---|---|
+| [0001](0001-modular-monolith.md) | One repository, modular monolith | Accepted |
+| [0002](0002-strict-fit-engine.md) | Fit is proven with centimetres, not pictures | Accepted |
+| [0003](0003-body-data-stays-with-her.md) | Body data is stored only on her device | Accepted |
+| [0004](0004-phone-first-mirror-next.md) | Phone first, shop mirror second | Accepted |
+| [0005](0005-yolo-in-the-backend.md) | YOLO in a Python backend | Accepted. **Licence open** |
+
+**Template:** Context. Decision. Consequences, good and bad. What would change our mind.
