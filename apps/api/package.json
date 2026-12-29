@@ -10,7 +10,7 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.13",
+    "@hono/node-server": "^2.2.0",
     "@womirror/contracts": "workspace:*",
     "hono": "^5.0.4",
     "zod": "^4.6.7"
